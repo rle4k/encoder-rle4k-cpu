@@ -19,7 +19,9 @@ memo: canonical lives in this file; the sole Agent rule entry point; the former 
 
 Reproducibility benchmark package for paper **A1-RLE4K-CPU-P01** (JM³): a single C++ CLI tool
 `redcli.exe` (**R**aster + **E**ncode + **D**ecode + **CLI**, the CLI test & benchmark tool for
-rasterization / encoding / decoding). Pipeline: `.dif` → libdif (geometry) → libraster
+rasterization / encoding / decoding). Pipeline: `.gbr` (Gerber RS-274X) → `gbrcli`
+(prebuilt converter under `tools/gbrcli/`, upstream and untimed) → `.dif` → libdif
+(geometry) → libraster
 (scanline rasterization split into strips, producing packed 1-bpp `bitmap_info` blocks, no
 full-frame image) → six codecs → per-file/per-strip size, ratio and runtime reports + optional
 CSV. Only **Windows x64** (no Linux / macOS / Win32).

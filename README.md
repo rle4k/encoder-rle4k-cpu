@@ -34,9 +34,14 @@ result (1,631 checks, 0 failures, 2026-12-17).
 ## How it works
 
 ```
+.gbr (Gerber RS-274X)  →  gbrcli (prebuilt converter)  →  .dif
 .dif  →  libdif (geometry)  →  libraster (1-bpp blocks)  →  codecs  →  report/CSV
 ```
 
+0. **Input conversion** — the measured corpus starts as Gerber RS-274X files
+   (`DIF01.gbr` … `DIF64.gbr`, one per archive); the prebuilt `gbrcli` under
+   `tools/gbrcli/` converts each into a `.dif`. `redcli` consumes **`.dif` only**,
+   and the conversion runs before the benchmark, outside every timed window.
 1. **Load** — `libdif` parses a DIF file into `cad_document` (polygons + spatial grids).
 2. **Stripe** — the layout is processed as vertical strips of width `strip_width`
    (auto when `0`: `ALIGN(dmd_cols × N + dmd_rows, align_mode)`).

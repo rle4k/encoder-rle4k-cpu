@@ -17,9 +17,13 @@
 ## Pipeline
 
 ```
+Gerber RS-274X (.gbr) -> gbrcli (prebuilt, untimed) -> DIF
 DIF -> libdif (geometry) -> libraster (1-bpp block bitmaps) -> encode -> decode
 ```
 
+* The `.gbr` → `.dif` conversion is upstream bookkeeping, not a measured stage: it
+  happens once per sample before the benchmark and is never inside a timed window.
+  `redcli` itself takes `.dif` only.
 * The strip is cut into row blocks of 512 rows (4 MiB per block at 61,952 px width).
 * Rasterisation is outside the timed windows: it runs on supply threads that keep
   the block queue saturated and feeds the queue (the `RTC` column of the raw
