@@ -16,6 +16,19 @@ License: [MIT](LICENSE)
 (`SPDX: MIT`).
 Third-party notices: [NOTICE.md](NOTICE.md).
 
+## Which release am I looking at?
+
+The current release is published as branch **`JM3-260104P-2`** and mirrored on
+`main` (the default branch). It is the source-and-data package that accompanies
+revision `P-2` of manuscript **JM3-260104**, i.e. paper **A1-RLE4K-CPU-P01**
+(this package), after the review round of 2026-11-18. The previous public
+snapshot stays readable at `archived/JM3-260104P-1` and is not updated.
+
+[docs/release-notes.md](docs/release-notes.md) states, directory by directory,
+what this release contains, which statement in the manuscript each part of it
+supports, what changed since the previous snapshot, and the recorded verification
+result (1,631 checks, 0 failures, 2026-12-17).
+
 ---
 
 ## How it works
@@ -265,4 +278,8 @@ public tree cannot link.
 
 ## Citation
 
-Cite paper **A1-RLE4K-CPU-P01** when using this package for academic work.
+Cite paper **A1-RLE4K-CPU-P01** when using this package for academic work. When
+referring to the software and data, cite the repository together with the release
+branch (currently `JM3-260104P-2`) and the commit hash you downloaded, and cite
+the input corpus by its DOI (10.21227/t0cy-rb10). See
+[docs/release-notes.md](docs/release-notes.md).

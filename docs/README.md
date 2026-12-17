@@ -15,6 +15,7 @@ Start with the root [README.md](../README.md) (pipeline, data, experiment, versi
 
 | Document | Topic |
 |----------|--------|
+| [release-notes.md](release-notes.md) | **Release identity:** which branch accompanies which manuscript revision, directory-by-directory contents, manuscript-statement map, changes since the previous snapshot, verification record |
 | [environment.md](environment.md) | Experiment host, toolchain, library versions, thread settings, evaluation-gate expiry |
 | [method.md](method.md) | Samples, pipeline, measurement protocol, thread scaling, record files |
 | [analysis.md](analysis.md) | Formulas, aggregation chain, pass criteria, points to watch |
