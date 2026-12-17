@@ -1,0 +1,96 @@
+﻿# gitea-runner config for Windows MSVC CI (papers-win-runner)
+# Usage (from the directory that contains .runner):
+#   .\gitea-runner.exe daemon --config config.yaml
+#
+# Do NOT duplicate this file. Do NOT keep ubuntu docker labels here
+# unless you also want Linux jobs — non-empty labels override .runner.
+
+log:
+  level: info
+
+runner:
+  file: .runner
+  capacity: 1
+  # Injected into every job process (host mode). The values below are placeholders:
+  # each CI host sets its own paths on the runner (see .gitea/workflows/ci.yml header).
+  envs:
+    VCPKG_ROOT: "<vcpkg root on the runner host>"
+    # Keep vcpkg downloads/tools off the SYSTEM profile
+    # (C:\Windows\System32\config\systemprofile\AppData\Local\vcpkg\...).
+    # vcpkg needs its own 7zip/7zr tools under VCPKG_DOWNLOADS in addition to
+    # any 7zip port, which is a library.
+    VCPKG_DOWNLOADS: "<vcpkg downloads dir on the runner host>"
+    VCPKG_DEFAULT_BINARY_CACHE: "<vcpkg binary cache dir on the runner host>"
+    LOCALAPPDATA: "<runner-local AppData Local on the runner host>"
+    APPDATA: "<runner-local AppData Roaming on the runner host>"
+    # The runner may run as SYSTEM / a different SID than the vcpkg owner.
+    # Without a global gitconfig carrying [safe] entries, git "dubious ownership"
+    # breaks the vcpkg builtin-baseline.
+    GIT_CONFIG_GLOBAL: "<runner-local gitconfig path on the runner host>"
+    # Host DIF fixtures used by the folder smoke jobs.
+    GEOMS_SMOKE_FILE: "<path to one fixture file, e.g. DIF01.dif>"
+    GOEMS_ROOT: "<root dir of the host DIF fixtures>"
+    GEOMS_ROOT: "<root dir of the host DIF fixtures>"
+  env_file: .env
+  timeout: 3h
+  shutdown_timeout: 0s
+  insecure: false
+  fetch_timeout: 5s
+  fetch_interval: 2s
+  fetch_interval_max: 5s
+  workdir_cleanup_age: 24h
+  idle_cleanup_interval: 10m
+  log_report_interval: 5s
+  log_report_max_latency: 3s
+  log_report_batch_size: 100
+  state_report_interval: 5s
+  report_close_timeout: 10s
+  github_mirror: ""
+  action_shallow_clone: true
+  set_act_env: true
+  # Must match workflow runs-on. Empty = use labels from .runner.
+  # Keep ONLY windows-msvc for this host runner.
+  labels:
+    - "windows-msvc:host"
+  allocate_pty: false
+  post_task_script: ""
+  post_task_script_timeout: 5m
+
+cache:
+  enabled: true
+  dir: <runner cache dir on the runner host>
+  host: ""
+  port: 0
+  external_server: ""
+  external_secret: ""
+  external_secret_file: ""
+  offline_mode: false
+
+container:
+  network: ""
+  privileged: false
+  options:
+  workdir_parent:
+  valid_volumes: []
+  docker_host: ""
+  force_pull: false
+  force_rebuild: false
+  require_docker: false
+  docker_timeout: 0s
+  bind_workdir: false
+
+# Host-mode job workspaces (keeps job caches off the system drive)
+host:
+  workdir_parent: <runner workdir parent on the runner host>
+
+health_check:
+  enabled: false
+  min_free_disk_space_mb: 1024
+  script: ""
+  interval: 30s
+  timeout: 10s
+
+metrics:
+  enabled: false
+  addr: "127.0.0.1:9101"
+  readiness_grace: 30s

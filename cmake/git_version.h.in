@@ -1,0 +1,4 @@
+﻿#pragma once
+/* Generated at CMake configure time from cmake/git_version.h.in —
+ * do not edit, do not commit (lives under build/). Version traceability v1. */
+#define RLE4K_GIT_REVISION "@GIT_SHA@"

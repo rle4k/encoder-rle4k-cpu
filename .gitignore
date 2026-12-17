@@ -1,0 +1,95 @@
+﻿# Build
+build/
+build-*/
+out/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+install_manifest.txt
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.dir/
+*.tlog/
+*.lastbuildstate
+*.recipe
+*.idb
+*.iobj
+*.ipdb
+
+# Objects / binaries (keep vendored static libs under deps/)
+*.obj
+*.o
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+!deps/**/*.lib
+
+# vcpkg install tree (author-machine harvest only)
+vcpkg_installed/
+
+# Local DIF corpus: only the released tree is tracked, extra DIF files stay local
+data/*
+!data/README.md
+!data/SHA256SUMS.txt
+!data/samples/
+!data/samples/**
+!data/crc0/
+!data/crc0/**
+!data/thread-scaling/
+!data/thread-scaling/**
+!data/consolidated/
+!data/consolidated/**
+
+# Benchmark / local config / release zips
+results/
+releases/
+redcli.json
+/nmake_output.txt
+/build_log.txt
+/rasterizer_errors.txt
+
+# IDE / local tools
+.vs/
+.vscode/
+.cursor/*
+.temp/
+*.user
+*.suo
+*.ncb
+*.opendb
+*.VC.db
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Regenerable graphs
+graphify-out/
+.gitnexus/
+
+# Drafts
+*.draft.md
+*.summary.md
+
+vcpkg-overlays/
+.gitea/vcpkg.txt
+
+
+# Obsidian editor state
+.obsidian/
+
+# Published prebuilt converter (docs promise it in-repo; keep it tracked)
+!tools/gbrcli/*.exe
+!tools/gbrcli/*.dll
+# gbrcli auto-config created at CWD when the binary is invoked
+gbrcli.json

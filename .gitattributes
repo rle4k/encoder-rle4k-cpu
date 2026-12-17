@@ -1,0 +1,43 @@
+# Line-ending policy: LF in the repository and on checkout (Windows phantom-diff governance, 2026-11-08)
+* text=auto eol=lf
+*.md text eol=lf
+*.tex text eol=lf
+*.py text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+*.drawio text eol=lf
+*.txt text eol=lf
+*.html text eol=lf
+*.xml text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.code-workspace text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+*.pdf -text
+*.png -text
+*.jpg -text
+*.jpeg -text
+*.gif -text
+*.psd -text
+*.pptx -text
+*.docx -text
+*.zip -text
+*.rar -text
+*.7z -text
+*.pyc -text
+*.db -text
+*.sqlite -text
+*.lnk -text
+# Windows batch files must stay CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+*.lib -text
+*.a -text
+*.o -text
+*.obj -text
+*.dll -text
+*.exe -text
+*.so -text
+*.dif -text

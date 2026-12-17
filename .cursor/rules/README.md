@@ -1,0 +1,1 @@
+﻿The Cursor rules in this directory were abolished on 2026-10-20. Their content was merged into `AGENTS.md` at the repository root, which is now the sole Agent rule entry point, and the rule files were removed from the repository (they remain in version history; back-filling them is forbidden).

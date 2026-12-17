@@ -1,0 +1,22 @@
+dif-samples-v1 — DIF samples bundled with the RLE4K CPU paper repository
+========================================================================
+Content: six DIF files (Direct Imaging Format), flat in this archive, converted
+from the public Gerber corpus (DOI 10.21227/t0cy-rb10, github.com/disking-cn/
+gerber_sample_files) with gbrcli 1.7.1.26. They are the exact measured inputs
+for the paper for the four thread-scaling / smoke samples; DIF01 and DIF03 are
+added as medium-size corpus representatives (the two largest members that keep
+this archive under the 100 MB GitHub single-file limit).
+
+Per file: bytes and SHA-256 (verify after extraction, e.g. `certutil -hashfile DIF01.dif SHA256`):
+  DIF11.dif      11,120,112  2c447c269d3cdb333cf5b56ded24099e014169fb6d3f9a0fabc5fb9b13c5baee
+  DIF49.dif       7,082,432  ec1f767ce32d5ee3039cf223d04c9c61d8c3d7ba9ad4114e54ed7985ba396755
+  DIF50.dif       8,052,472  0ff9223374acfd05ad53afb37daae0d00ef6eeb503251390db262d0650ec03c9
+  DIF51.dif       8,169,072  48bf64757c5d9c6c73b1ab2c0fc46fec79b018d4cd4e10738adf486a1a87f9e8
+  DIF01.dif      82,991,212  a9fa4a4d43ab3487ba3fb41d9f1f120ad09ad37700af0468a251f754129d3190
+  DIF03.dif      93,850,032  71f3238fad4df762fd3c89657a3ebfec7d4f88c5cdff4e9071d4a91dfd682041
+
+Unpack into data/samples/ so the documented commands work verbatim:
+  PowerShell:  Expand-Archive -Path dif-samples-v1.zip -DestinationPath .\data\samples
+  bash:        unzip -d data/samples dif-samples-v1.zip
+Machine check: python tools/analysis/verify_release.py  (checks this archive's members)
+See ../README.md in data/samples/ for the reconversion note and the full-corpus route.
