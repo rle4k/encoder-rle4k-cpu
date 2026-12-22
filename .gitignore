@@ -28,6 +28,8 @@ install_manifest.txt
 *.lib
 *.exe
 *.dll
+!tools/redtt/redtt.exe
+!tools/redtt/codecs/enrle_codec.dll
 *.so
 *.dylib
 *.a

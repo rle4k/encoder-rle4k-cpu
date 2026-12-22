@@ -1,0 +1,25 @@
+# Full sha256 manifest for staging2 (dep libs + exe + inputs). 2026-12-22
+7b1c9ea1da413058073787de8366b773e74895782f49611318ef2b0ee1cd3fb9  ezdi.libutil  (D:/temps/rle4k/20261222/redtt-release/ws2/ezdi-base/build/out/lib/x64-static/Release/ezdi.libutil.lib)
+9c775355d184d6a59d3720f6f2bc7af103814b7ebd6db50e52e5a99ce2a27eba  ezdi.libcga  (D:/temps/rle4k/20261222/redtt-release/ws2/ezdi-base/build/out/lib/x64-static/Release/ezdi.libcga.lib)
+80b559a50a584155c84f10f24a3ba8d4beb48e8e744b38d348d52ff39bc8e52c  ezdi.libdif  (D:/temps/rle4k/20261222/redtt-release/ws2/ezdi-base/build/out/lib/x64-static/Release/ezdi.libdif.lib)
+43ee25ddf086ab8f476017c1eb7505750f830f8a8ccd819f85e8a57e62c10962  librle4k  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-rle4k/build/out/lib/x64-static/Release/librle4k.lib)
+9f54591d607c7055297158023feb88f042ea07dcc778ec4376a0644d54eead97  librle66  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-rle66/build/out/lib/x64-static/Release/librle66.lib)
+761d9a1cda779741dbf127b295b79b804194a62636e38871ebabe47a3be7af03  librle112  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-rle112/build/out/lib/x64-static/Release/librle112.lib)
+46d3010e08bf32cf4620b9c4e8df1b363292dea2f35cadfa72bdfcf871edfe0e  librle128  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-rle128/build/out/lib/x64-static/Release/librle128.lib)
+aa05398613d819e0997f9376dd0881f92116e56255145b9611ebd81d9104b64c  librle16k  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-rle16k/librle16k/src/librle16k/x64/Release/librle16k.lib)
+4ba9a8991c52eab2f245b96147ffbb1d508f1b2b86caff11bd60d88524787b3e  librlie  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-rlie/build/out/lib/x64-static/Release/librlie.lib)
+c247595e5cea3b8291f39048d550295f0a44b0f9cd8872de6c02ced0f4319a63  libenrle  (D:/temps/rle4k/20261222/redtt-release/ws2/encoders/ezdi-encoder-enrle/build/out/lib/x64-static/Release/libenrle.lib)
+837e7d95ae3c616b2f91494eb0f860a9c3ce872c184006c2c2def3136cd88a35  ezdi.libcodec  (D:/temps/rle4k/20261222/redtt-release/ws2/ezdi-raster/build/lib/x64-static/Release/ezdi.libcodec.lib)
+45433dc4ba2e0f68c4ecefff7e4c4243ac720f4430c5d5b4edc789038700c44a  ezdi.libraster  (D:/temps/rle4k/20261222/redtt-release/ws2/ezdi-raster/build/lib/x64-static/Release/ezdi.libraster.lib)
+4b40f46dedc8160eee40e89b2c554110e7b4f2b66278558b6f979d6a28f44640  redtt.exe(raw build)  (D:/temps/rle4k/20261222/redtt-release/ws2/ezdiroot/build/bin/x64/Release/redtt.exe)
+f06c58a8d7ef95d3300709f3926ffaf4a9ae6ab2f25fac33f271efcfe7b8b750  raster-wip.diff
+4b40f46dedc8160eee40e89b2c554110e7b4f2b66278558b6f979d6a28f44640  redtt.exe(staged copy)  (D:/temps/rle4k/20261222/redtt-release/staging2/redtt.exe)
+
+# Third-party hybrid libs actually linked into redtt.exe (all total_hits=0):
+ddaaa35eaf3ec58d3e6212ab20a4d45428101810cb3a6bf138133d2a1d93cc4a  libtcmalloc_minimal.lib
+9f33146ea389267e91d985f9c4f7870b86eeb0c49cd2627543308f6f4dc0a99e  geos.lib
+2fe4f67513f71a9af43736a1ee90bbd751869bb2ec392e5911a7d98efa0097ea  boost_thread-vc143-mt-x64-1_88.lib
+ca390e167c35e5b9ff4a97e9bf4796671c6041eb05ebc6dca99d6abbae82195a  boost_chrono-vc143-mt-x64-1_88.lib
+7efbe8f83e2511f00ead0d16d8e6839abed46fba6b3ccdc35e3e01d849bc2963  boost_iostreams-vc143-mt-x64-1_88.lib
+3c75f5e9fd6cd197dca7ba032b6df647d350fe70782158dd1298d9d037c9f4be  gtest.lib
+817edf3bdbc9e926148b718953ebdffc8d2975509417cc3bbf675d61db6a0a0e  jsoncpp.lib

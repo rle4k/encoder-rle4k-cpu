@@ -1,0 +1,10 @@
+{
+  "schema": "ezdi-codec-registry/1",
+  "plugins": [
+    {
+      "file": "enrle_codec.dll",
+      "sha256": "5d65633d95d5c2b9b68c2c2219dae9900393c3a6e41cf454e097c1782849d535",
+      "manifest_schema": "enrle-codec-manifest/1"
+    }
+  ]
+}

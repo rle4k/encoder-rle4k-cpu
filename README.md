@@ -76,7 +76,7 @@ Layout:
 | `cmake/` | Resolves `deps/` pins |
 | `data/` | Released data: raw decode records, thread-scaling records, consolidated tables, DIF samples |
 | `docs/` | Experiment environment, method, analysis, data provenance, reproduction guide, `redcli` field guide |
-| `tools/` | `analysis/recompute_tables.py` and `analysis/verify_release.py` (one-command release check) |
+| `tools/` | `analysis/recompute_tables.py` and `analysis/verify_release.py` (one-command release check); `redtt/` — redistributable build of the measurement harness that reproduces the BaRLE/EnRLE records bit-identically (see [docs/data-provenance.md](docs/data-provenance.md)) |
 | `tests/` | Google Test (`redcli_tests`) |
 
 Reviewable base sources (author workspace, sibling of this repo when present):

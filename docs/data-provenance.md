@@ -14,7 +14,12 @@ program, the exact build (SHA-256 of the executable), and the files it produced.
 ## Notes
 
 * `redtt` is the authors' internal regression harness named in the manuscript
-  ("the internal `redtt` tool"); it is **not redistributed** with this package.
+  ("the internal `redtt` tool"). The binaries that produced the released
+  records (hashed in the table above) remain internal; a **redistributable
+  reproduction build** for the two controller-side formats now ships in
+  `tools/redtt/` (executable + `libenrle/` source and its codec-plugin shell),
+  verified bit-identical to the released records — see
+  "Redistributable BaRLE/EnRLE reproduction build" below.
   It drives the same core libraries as `redcli` (`librle4k` 1.0.0, `libdif`,
   `libraster`, same pinned third-party versions) on the same 1-bpp strip
   pipeline, and it is the program that implements the controller-side formats
@@ -87,6 +92,37 @@ hashes. The host CLI `redtt`/`redcli` names both stand for
   hashes of that package are fixed by the internal release manifest, and the
   host hash above pins the run.
 
+## Redistributable BaRLE/EnRLE reproduction build (2026-12-22)
+
+The executable that reproduces the BaRLE/EnRLE records ships in
+`tools/redtt/`; its format implementation is the public `libenrle/` source.
+
+| Item | SHA-256 |
+|---|---|
+| `tools/redtt/redtt.exe` | `4aaad5447517cfd42aad9c21786bb23f0d907c007c0742ee2edaf754f84a9c6d` |
+| `tools/redtt/codecs/enrle_codec.dll` (built from `libenrle/` at this repository's head, CMake + MSVC 14.44, `/MT`) | `5d65633d95d5c2b9b68c2c2219dae9900393c3a6e41cf454e097c1782849d535` |
+
+* Build lineage: harness sources at harness `master` head `fe7875b` (which
+  contains both measurement-wave lineages, merges `d7bea07` and `b85866b`);
+  all first-party static dependencies rebuilt from their pinned sources —
+  the full per-library pin list (repository, commit, SHA-256) is
+  `tools/redtt/deps-pins.txt`. One harness extension ships with the build:
+  the codec loader reads an optional per-plugin `manifest_schema` field from
+  `tools/redtt/codecs/codec-registry.json` (falling back to the previous
+  fixed handshake when absent), so the renamed public plugin loads without
+  carrying the internal handshake string in public sources.
+* Equivalence gate: the shipped pair was run over the full corpus
+  `DIF01`–`DIF64` × {BaRLE, EnRLE} at the released caliber
+  (`action 110`, RT = 4, 3 repeats, `ss n=32 pw=0.5`); all 128 sample×format
+  rows match the released `data/crc0/barle-rt4-crc0/` and
+  `data/crc0/enrle-rt4-crc0/` records **bit-identically** (per-strip `CS`
+  and `TIS` for repeats 1–3, plus `TSC`/`GFS`). This build is not the
+  original measurement binary — the original hashes above remain the
+  producer pins; bit-identity of the shipped build is what makes it usable
+  for reproduction.
+* No time-limited evaluation gate is active in this executable (probed via
+  the modified-time trigger).
+
 ## End-to-end chain
 
 ```
@@ -99,6 +135,8 @@ redtt RTX cloneless (internal, not redistributed)
 tools/analysis/recompute_tables.py
   -> data/consolidated/*.csv ......... per-sample, summary, Table 2/3 snapshot, sweep table
   -> (paper) manuscript Tables 2-4, Figures 5-9
+tools/redtt/redtt.exe + libenrle/ (this repository, redistributable)
+  -> reproduces the BaRLE/EnRLE streams bit-identically (128/128 gate, above)
 ```
 
 Verify everything above mechanically:
