@@ -112,7 +112,7 @@ set(_rle4k_vcpkg_candidates "")
 if(DEFINED ENV{VCPKG_LOCAL_ROOT} AND NOT "$ENV{VCPKG_LOCAL_ROOT}" STREQUAL "")
     list(APPEND _rle4k_vcpkg_candidates "$ENV{VCPKG_LOCAL_ROOT}")
 endif()
-# Repo is <ezdi>/papers/encoder-rle4k-cpu — two parents up to monorepo root.
+# Repo sits under <monorepo>/papers/encoder-rle4k-cpu — two parents up to workspace root.
 if(EXISTS "${CMAKE_SOURCE_DIR}/../../vcpkg")
     list(APPEND _rle4k_vcpkg_candidates "${CMAKE_SOURCE_DIR}/../../vcpkg")
 endif()

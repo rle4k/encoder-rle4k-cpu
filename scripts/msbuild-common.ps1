@@ -361,7 +361,7 @@ function Get-EzdiSharedRoot {
         return (Resolve-Path (Join-Path $env:EZDI_ROOT 'shared')).Path
     }
 
-    # Repo lives at <ezdi>/papers/encoder-rle4k-cpu — two parents up is monorepo root.
+    # Repo lives at <monorepo>/papers/encoder-rle4k-cpu — two parents up is workspace root.
     $repoRoot = Get-RepoRoot -StartPath $PSScriptRoot
     $monorepoShared = Join-Path (Split-Path (Split-Path $repoRoot -Parent) -Parent) 'shared'
     if (Test-Path (Join-Path $monorepoShared 'shared.output-paths.ps1')) {

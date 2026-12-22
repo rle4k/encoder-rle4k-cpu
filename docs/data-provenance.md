@@ -55,8 +55,8 @@ hashes. The host CLI `redtt`/`redcli` names both stand for
 
 | Program | Source repository | Build lineage at build time | Local build stamp | Build stamp embedded in the binary |
 |---|---|---|---|---|
-| `redtt-encq.exe` (v1.0.1 batch, `6867124e…`) | `ezdi-encoder-redtt` (private) | `feature/phased-strict-stages` at `3524194`; the branch was retired on 2026-12-17 and its history is contained in `master` (merge `d7bea07`) | 2026-11-24 12:49 (+08:00) | `d196911-dirty-c1e94f19` — base commit `d196911` is the first parent of `3524194`; `dirty` marks an unitemised working-tree delta |
-| `redtt.exe` RTX cloneless (`fe9e9eed…`) | `ezdi-encoder-redtt` (private) | `feature/cloneless-encode` at `13ca002`; the branch was retired on 2026-12-17 and its history is contained in `master` (merge `b85866b`) | 2026-12-15 19:31 (+08:00) | `13ca002-dirty-26cf59c7` — commit matches, `dirty` marks an unitemised working-tree delta |
+| `redtt-encq.exe` (v1.0.1 batch, `6867124e…`) | authors' private harness repo | `feature/phased-strict-stages` at `3524194`; the branch was retired on 2026-12-17 and its history is contained in `master` (merge `d7bea07`) | 2026-11-24 12:49 (+08:00) | `d196911-dirty-c1e94f19` — base commit `d196911` is the first parent of `3524194`; `dirty` marks an unitemised working-tree delta |
+| `redtt.exe` RTX cloneless (`fe9e9eed…`) | authors' private harness repo | `feature/cloneless-encode` at `13ca002`; the branch was retired on 2026-12-17 and its history is contained in `master` (merge `b85866b`) | 2026-12-15 19:31 (+08:00) | `13ca002-dirty-26cf59c7` — commit matches, `dirty` marks an unitemised working-tree delta |
 | `gbrcli` 1.7.1.26 (`26891f5a…`) | `ezdi-parser-gbr` (private) | a local working copy of `develop`; the recorded commit `d2dedf9` was later found **not** to be an ancestor of the published branches, so it is kept as an unverified reference | 2026-12-16 15:52 (+08:00) | not stamped in the binary — the SHA-256 above is the only pin |
 | `redcli.exe` (this repository) | this repository | `master` at `3bb784e` | 2026-12-17 | `git describe` string, see below |
 
