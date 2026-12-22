@@ -48,20 +48,14 @@ RS-274X archives:
 | GitHub | https://github.com/disking-cn/gerber_sample_files |
 
 1. Download and unzip the 64 archives (each holds one `.gbr`, e.g. `DIF11.gbr`).
-2. Convert Gerber → DIF with the bundled converter:
-
-```powershell
-.\tools\gbrcli\gbrcli.exe --mode batch --input-dir gerbers --output-dir dif
-.\tools\gbrcli\gbrcli.exe --input DIF11.gbr --output DIF11.dif      # single file
-```
-
-`gbrcli --help` lists all options (defaults: DIF output, v3.0, µm storage unit).
-Note: any invocation (including `--version` / `--help`) auto-creates `gbrcli.json`
-in the **current directory** — run it from `tools/gbrcli/` or a work directory,
-not from a controlled tree root (`gbrcli.json` is gitignored at the repo root).
+2. Gerber → DIF conversion of the measured corpus was performed with `gbrcli`,
+   the authors' internal converter; it is **not redistributed** with this package
+   (see [`docs/data-provenance.md`](../../docs/data-provenance.md)). The six
+   measured DIF inputs ship in `dif-samples-v1.zip` above and are what the
+   released records were taken on.
 
 **Reconversion note.** The bundled DIF files are the exact measured inputs.
-Converting the same Gerber with the shipped `gbrcli` build (1.7.1.26) yields the same
+Converting the same Gerber with the `gbrcli` build used for the measurements (1.7.1.26) yields the same
 layout but not a byte-identical DIF (DIF11: 11,059,360 bytes / 776,775 × 507,415 px
 converted vs 11,120,112 bytes / 788,890 × 518,303 px measured). Use the bundled
 sample DIFs and the released per-sample values for exact reproduction of the reported

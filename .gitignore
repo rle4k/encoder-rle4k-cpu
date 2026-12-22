@@ -88,8 +88,5 @@ vcpkg-overlays/
 # Obsidian editor state
 .obsidian/
 
-# Published prebuilt converter (docs promise it in-repo; keep it tracked)
-!tools/gbrcli/*.exe
-!tools/gbrcli/*.dll
 # gbrcli auto-config created at CWD when the binary is invoked
 gbrcli.json

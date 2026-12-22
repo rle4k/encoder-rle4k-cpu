@@ -41,8 +41,9 @@ Benchmark runs consume **DIF** files produced as:
 1. Download sample Gerber data from any of these sources:
    - https://dx.doi.org/10.21227/t0cy-rb10
    - https://github.com/disking-cn/gerber_sample_files
-2. Convert Gerber → DIF with **gbrcli** (prebuilt, [`tools/gbrcli/`](tools/gbrcli/);
-   © Disking Corp., not covered by the MIT licence of this repository).
+2. Gerber → DIF conversion was performed with **gbrcli**, the authors' internal
+   converter; it is not redistributed with this package (see
+   [`docs/data-provenance.md`](docs/data-provenance.md)).
 
 Six measured DIF samples ship as `data/samples/dif-samples-v1.zip`; the released measurement records
 are under `data/`.

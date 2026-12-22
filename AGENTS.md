@@ -20,7 +20,7 @@ memo: canonical lives in this file; the sole Agent rule entry point; the former 
 Reproducibility benchmark package for paper **A1-RLE4K-CPU-P01** (JM³): a single C++ CLI tool
 `redcli.exe` (**R**aster + **E**ncode + **D**ecode + **CLI**, the CLI test & benchmark tool for
 rasterization / encoding / decoding). Pipeline: `.gbr` (Gerber RS-274X) → `gbrcli`
-(prebuilt converter under `tools/gbrcli/`, upstream and untimed) → `.dif` → libdif
+(authors' internal converter, untimed, not redistributed) → `.dif` → libdif
 (geometry) → libraster
 (scanline rasterization split into strips, producing packed 1-bpp `bitmap_info` blocks, no
 full-frame image) → six codecs → per-file/per-strip size, ratio and runtime reports + optional
@@ -85,8 +85,8 @@ stable librle4k files keep their original names (`rle4k.h`, `rle4k_encode.cpp`,
 | `deps/` | Binary publication tree (headers + `.lib` + VERSION/LICENSE), versions pinned by `deps/versions.json`, **must not be modified**; author harvest goes through `scripts\publish-deps.ps1`; remote rebuildability requires `deps/`, `cmake/`, `data/README.md` + `data/samples/` committed alongside the sources |
 | Review snapshot tag | Convention `releases/v0.x/<semver>-in-review` (existing example: `releases/v0.6/0.6.0-in-review`) |
 | Public release branch | On the `github` mirror: `JM3-260104P-<n>` is the release accompanying revision `<n>` of manuscript JM3-260104, `main` mirrors the current release (GitHub default branch), superseded releases live under `archived/JM3-260104P-<n>` and are never updated. A published release branch is **never rewritten** — corrections are new commits on top. `docs/release-notes.md` is the identity page of the current release and must be updated whenever a release branch is cut or archived |
-| License | `LICENSE` = **MIT** (`SPDX: MIT`); the base libraries libdif/libraster/librle4k are also MIT (see `NOTICE.md`); third-party components keep their upstream licenses (LZO GPL-2.0, zstd BSD/GPL-2.0 dual license, etc., see `NOTICE.md`); the evaluation builds of the base libraries embed a time-limited gate (`deps/<name>/<ver>/VERSION` records `gate: true`, expiring 2027-12-30 UTC; refuses to run once the system time or the exe mtime reaches 2027-12-31 00:00 UTC); contact **yuqp78@foxmail.com**; the prebuilt binaries under `tools/gbrcli/` belong to Disking Corp. and are outside the MIT scope |
-| Data basis | Public data in three sets: `data/crc0/` (12 formats × 64 samples × 3 rounds, raw decode records with CRC checking off), `data/thread-scaling/` (4 samples × RT2–10), `data/consolidated/` (per_sample/summary/paper-tables/thread-scaling); DIF samples ship as `data/samples/dif-samples-v1.zip` (six measured files: DIF01/03/11/49/50/51), the remaining corpus is not redistributed; the paper corpus = **64** public Gerber RS-274X samples (IEEE DataPort `https://dx.doi.org/10.21227/t0cy-rb10`; GitHub `disking-cn/gerber_sample_files`), converted to `DIF01`–`DIF64` via `tools/gbrcli/`; raw encoding-round records are not published (per the manuscript's Code and Data Availability statement) |
+| License | `LICENSE` = **MIT** (`SPDX: MIT`); the base libraries libdif/libraster/librle4k are also MIT (see `NOTICE.md`); third-party components keep their upstream licenses (LZO GPL-2.0, zstd BSD/GPL-2.0 dual license, etc., see `NOTICE.md`); the evaluation builds of the base libraries embed a time-limited gate (`deps/<name>/<ver>/VERSION` records `gate: true`, expiring 2027-12-30 UTC; refuses to run once the system time or the exe mtime reaches 2027-12-31 00:00 UTC); contact **yuqp78@foxmail.com** |
+| Data basis | Public data in three sets: `data/crc0/` (12 formats × 64 samples × 3 rounds, raw decode records with CRC checking off), `data/thread-scaling/` (4 samples × RT2–10), `data/consolidated/` (per_sample/summary/paper-tables/thread-scaling); DIF samples ship as `data/samples/dif-samples-v1.zip` (six measured files: DIF01/03/11/49/50/51), the remaining corpus is not redistributed; the paper corpus = **64** public Gerber RS-274X samples (IEEE DataPort `https://dx.doi.org/10.21227/t0cy-rb10`; GitHub `disking-cn/gerber_sample_files`), converted to `DIF01`–`DIF64` via the authors' internal `gbrcli` (not redistributed); raw encoding-round records are not published (per the manuscript's Code and Data Availability statement) |
 | Rule entry point | The former Cursor rules (`.mdc`) are all abolished (2026-10-20, no back-filling); rule additions/changes edit this file only, and **creating new `.mdc` rule files is forbidden** |
 
 ## Directory map and permissions
@@ -98,7 +98,7 @@ stable librle4k files keep their original names (`rle4k.h`, `rle4k_encode.cpp`,
 | `tests/` | writable | Google Test unit tests (`redcli_tests`) and helper code; new cases go into `tests/CMakeLists.txt` |
 | `docs/` | writable | project documentation (Markdown); requirements/design/UI/ADR all go here |
 | `scripts/` | writable | persistent build & test scripts (`msbuild.ps1`, `run-unit-tests.ps1`, etc.) |
-| `tools/` | writable | recompute scripts (`analysis/recompute_tables.py`) and the `gbrcli/` prebuilt converter |
+| `tools/` | writable | recompute scripts (`analysis/recompute_tables.py`) |
 | `samples/` | — | merged into `data/samples/` (2026-12-17) |
 | `cmake/` | editable (carefully) | resolves the `deps/` pins |
 | `.gitea/` | editable | Gitea Actions workflows and dependency pins |

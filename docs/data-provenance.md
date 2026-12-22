@@ -31,6 +31,11 @@ program, the exact build (SHA-256 of the executable), and the files it produced.
   thread-scaling records carry `RTC = 8`. Any supply configuration that
   saturates the block queue yields the same in-window figures; `RTC` does not
   enter any reported quantity.
+* `gbrcli` is the authors' internal Gerber → DIF converter; it is **not
+  redistributed** with this package. The hash above pins the exact build the
+  bundled DIF samples were produced with; the shipped `data/samples/` DIFs are
+  the measured inputs, so no converter is needed to reproduce the reported numbers.
+
 * The two `redtt` builds differ: the thread-scaling build removes a per-block
   memory copy from the encode path, which is why its absolute throughputs are
   higher than Tables 2-3 (`docs/method.md`, `docs/analysis.md`).
@@ -57,7 +62,7 @@ hashes. The host CLI `redtt`/`redcli` names both stand for
 |---|---|---|---|---|
 | `redtt-encq.exe` (v1.0.1 batch, `6867124e…`) | authors' private harness repo | `feature/phased-strict-stages` at `3524194`; the branch was retired on 2026-12-17 and its history is contained in `master` (merge `d7bea07`) | 2026-11-24 12:49 (+08:00) | `d196911-dirty-c1e94f19` — base commit `d196911` is the first parent of `3524194`; `dirty` marks an unitemised working-tree delta |
 | `redtt.exe` RTX cloneless (`fe9e9eed…`) | authors' private harness repo | `feature/cloneless-encode` at `13ca002`; the branch was retired on 2026-12-17 and its history is contained in `master` (merge `b85866b`) | 2026-12-15 19:31 (+08:00) | `13ca002-dirty-26cf59c7` — commit matches, `dirty` marks an unitemised working-tree delta |
-| `gbrcli` 1.7.1.26 (`26891f5a…`) | `ezdi-parser-gbr` (private) | a local working copy of `develop`; the recorded commit `d2dedf9` was later found **not** to be an ancestor of the published branches, so it is kept as an unverified reference | 2026-12-16 15:52 (+08:00) | not stamped in the binary — the SHA-256 above is the only pin |
+| `gbrcli` 1.7.1.26 (`26891f5a…`) | authors' private converter repo (not redistributed) | a local working copy of `develop`; the recorded commit `d2dedf9` was later found **not** to be an ancestor of the published branches, so it is kept as an unverified reference | 2026-12-16 15:52 (+08:00) | not stamped in the binary — the SHA-256 above is the only pin |
 | `redcli.exe` (this repository) | this repository | `master` at `3bb784e` | 2026-12-17 | `git describe` string, see below |
 
 * Commit identification: for the two `redtt` builds the commit is the latest one on the

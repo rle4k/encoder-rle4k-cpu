@@ -34,13 +34,14 @@ result (1,631 checks, 0 failures, 2026-12-17).
 ## How it works
 
 ```
-.gbr (Gerber RS-274X)  →  gbrcli (prebuilt converter)  →  .dif
+.gbr (Gerber RS-274X)  →  gbrcli (authors' internal converter, not redistributed)  →  .dif
 .dif  →  libdif (geometry)  →  libraster (1-bpp blocks)  →  codecs  →  report/CSV
 ```
 
 0. **Input conversion** — the measured corpus starts as Gerber RS-274X files
-   (`DIF01.gbr` … `DIF64.gbr`, one per archive); the prebuilt `gbrcli` under
-   `tools/gbrcli/` converts each into a `.dif`. `redcli` consumes **`.dif` only**,
+   (`DIF01.gbr` … `DIF64.gbr`, one per archive); `gbrcli`, the authors' internal
+   converter (not redistributed; see `docs/data-provenance.md`), produced each
+   `.dif` used in the measurements. `redcli` consumes **`.dif` only**,
    and the conversion runs before the benchmark, outside every timed window.
 1. **Load** — `libdif` parses a DIF file into `cad_document` (polygons + spatial grids).
 2. **Stripe** — the layout is processed as vertical strips of width `strip_width`
@@ -75,7 +76,7 @@ Layout:
 | `cmake/` | Resolves `deps/` pins |
 | `data/` | Released data: raw decode records, thread-scaling records, consolidated tables, DIF samples |
 | `docs/` | Experiment environment, method, analysis, data provenance, reproduction guide, `redcli` field guide |
-| `tools/` | `analysis/recompute_tables.py` and `analysis/verify_release.py` (one-command release check); `gbrcli/` Gerber → DIF converter (prebuilt) |
+| `tools/` | `analysis/recompute_tables.py` and `analysis/verify_release.py` (one-command release check) |
 | `tests/` | Google Test (`redcli_tests`) |
 
 Reviewable base sources (author workspace, sibling of this repo when present):
@@ -153,7 +154,8 @@ Public Gerber set (same as manuscript Code and Data Availability):
 | IEEE DataPort | https://dx.doi.org/10.21227/t0cy-rb10 |
 | GitHub | https://github.com/disking-cn/gerber_sample_files |
 
-Convert Gerber → DIF with **`gbrcli`** ([`tools/gbrcli/`](tools/gbrcli/), prebuilt).
+Gerber → DIF conversion was performed with **`gbrcli`**, the authors' internal converter
+(not redistributed; the six measured DIF samples ship under `data/samples/`).
 Place `.dif` files under `data/` or pass any path to `--input`. Details:
 [data/README.md](data/README.md), [data/samples/README.md](data/samples/README.md),
 [docs/reproduction.md](docs/reproduction.md).
