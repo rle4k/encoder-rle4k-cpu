@@ -1,7 +1,8 @@
 ﻿# Notice
 
-**encoder-rle4k-cpu** (including `redcli/`, scripts, docs authored here,
-packaging, and the base libraries **libdif**, **libraster**, **librle4k**)
+**encoder-rle4k-cpu** (including `redcli/`, `libenrle/`, scripts, docs
+authored here, packaging, and the base libraries **libdif**, **libraster**,
+**librle4k**)
 is licensed under the [MIT License](LICENSE)
 (`SPDX-License-Identifier: MIT`).
 
@@ -17,6 +18,10 @@ Evaluation builds of the base libraries embed a time-limited gate (see each
 `deps/<name>/<ver>/VERSION`): the gate stops the run when the system clock or the
 modification time of the running executable reaches 2027-12-31 00:00 UTC (valid
 through 2027-12-30 UTC). Contact: **yuqp78@foxmail.com**.
+
+`libenrle/` — the BaRLE/EnRLE comparison-format re-implementation — carries
+**no evaluation gate**: it is a paper comparison baseline, not a product
+library.
 
 ## Third-party components
 
